@@ -1,3 +1,10 @@
+# Unreleased
+
+- BREAKING: Update dependency major versions
+  - `analyzer` to 14.0.0
+  - `build` to `4.0.0`
+  - `source_gen` to `4.3.1`
+
 # 1.0.1
 
  - Lower `analyzer` minimum version requirement to 7.0.0
