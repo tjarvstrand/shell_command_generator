@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 String format(String code, Version version) => DartFormatter(languageVersion: version, pageWidth: 120).format(code);
 
-final _builderOptions = BuilderOptions({'formatter': format});
+const _builderOptions = BuilderOptions({'formatter': format});
 
 Map<String, String> resource(String name) =>
     {'shell_command_generator|test/resources/$name.dart': File('test/resources/$name.dart').readAsStringSync()};
@@ -22,7 +22,7 @@ Map<String, String> output(String name) {
 Future<TestBuilderResult> _builder(String resourceName) async {
   final readerWriter = TestReaderWriter(rootPackage: 'riverpod_stateful_service_generator');
   await readerWriter.testing.loadIsolateSources();
-  return testBuilder(
+  return await testBuilder(
     shellCommandGeneratorBuilder(_builderOptions),
     resource(resourceName),
     outputs: output(resourceName),

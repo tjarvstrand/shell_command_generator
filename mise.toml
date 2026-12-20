@@ -1,0 +1,39 @@
+monorepo_root = true
+
+[settings]
+experimental = true
+auto_install = true
+
+[monorepo]
+config_roots = [
+    "dart/packages/*",
+]
+
+[vars]
+dart_runner = 'dart'
+dart_format_dirs = 'lib test'
+dart_lint_flags = '--fatal-infos'
+dart_lint_dirs = 'lib test'
+dart_test_flags = ''
+
+[deps.dart]
+auto = true
+
+[tools]
+dart = "3.14.2"
+
+# ── Task Templates ────────────────────────────────────────────────────────────
+
+[task_templates."dart:format"]
+run = "dart format {{vars.dart_format_dirs}}"
+description = "Format Dart code"
+
+[task_templates."dart:test"]
+run = "{{vars.dart_runner}} test {{vars.dart_test_flags}}"
+description = "Run tests"
+
+[task_templates."dart:lint"]
+run = "dart analyze {{vars.dart_lint_flags}} {{vars.dart_lint_dirs}}"
+description = "Analyze Dart code"
+
+

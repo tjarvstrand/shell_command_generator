@@ -5,11 +5,12 @@ import 'package:build/build.dart';
 import 'package:shell_command_generator_annotation/shell_command_generator_annotation.dart';
 import 'package:source_gen/source_gen.dart';
 
+/// Creates the builder for the shell command.
 Builder shellCommandGeneratorBuilder(BuilderOptions options) {
   final formatter = options.config['formatter'];
   return formatter == null
       ? SharedPartBuilder([_Generator()], 'shell_command_generator')
-      // ignore: avoid_dynamic_calls
+      // ignore: no_dynamic_casts - Avoid dependency on pub_semver just to specify a type
       : SharedPartBuilder([_Generator()], 'shell_command_generator', formatOutput: formatter);
 }
 

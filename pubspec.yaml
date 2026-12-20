@@ -6,3 +6,5 @@ workspace:
   - packages/shell_command_generator
   - packages/shell_command_generator/example
   - packages/shell_command_generator_annotation
+dev_dependencies:
+  all_lints: ^0.1.4
